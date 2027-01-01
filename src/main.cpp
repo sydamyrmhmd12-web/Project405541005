@@ -1,18 +1,23 @@
-
 #include <iostream>
 using namespace std;
 
 int main() {
 
     double sourceVoltage;
-    int resistorCount;
     double resistors[10];
+    double equivalentResistance = 0;
+
+    int resistorCount;
+    int circuitType;
 
     cout << "----------------------------" << endl;
     cout << "        ElectroLab" << endl;
     cout << "   DC Circuit Analyzer" << endl;
     cout << "----------------------------" << endl;
 
+    cout << "\nWelcome to ElectroLab!" << endl;
+
+    // Get source voltage
     cout << "\nEnter source voltage (V): ";
     cin >> sourceVoltage;
 
@@ -21,6 +26,7 @@ int main() {
         return 0;
     }
 
+    // Get number of resistors
     cout << "\nEnter number of resistors (1-10): ";
     cin >> resistorCount;
 
@@ -29,9 +35,12 @@ int main() {
         return 0;
     }
 
+    // Get resistor values
     for (int i = 0; i < resistorCount; i++) {
 
-        cout << "Enter resistor " << i + 1 << " value (Ohm): ";
+        cout << "Enter resistor " << i + 1
+             << " value (Ohm): ";
+
         cin >> resistors[i];
 
         if (resistors[i] <= 0) {
@@ -40,6 +49,7 @@ int main() {
         }
     }
 
+    // Display circuit information
     cout << "\n----- Circuit Information -----" << endl;
 
     cout << "Source voltage: "
@@ -53,9 +63,41 @@ int main() {
              << resistors[i] << " Ohm" << endl;
     }
 
-    cout << "\nInput completed successfully." << endl;
-    cout << "Program finished." << endl;
+    // Select circuit type
+    cout << "\nChoose circuit type:" << endl;
+    cout << "1. Series" << endl;
+    cout << "2. Parallel" << endl;
+    cout << "Your choice: ";
+
+    cin >> circuitType;
+
+    // Calculate equivalent resistance
+    if (circuitType == 1) {
+
+        for (int i = 0; i < resistorCount; i++) {
+            equivalentResistance += resistors[i];
+        }
+
+        cout << "\nCircuit type: Series" << endl;
+
+        cout << "Equivalent resistance: "
+             << equivalentResistance << " Ohm" << endl;
+    }
+
+    else if (circuitType == 2) {
+
+        cout << "\nCircuit type: Parallel" << endl;
+
+        cout << "Parallel calculation will be added"
+             << " in the next session." << endl;
+    }
+
+    else {
+        cout << "Error: Invalid circuit type!" << endl;
+        return 0;
+    }
+
+    cout << "\nProgram completed successfully." << endl;
 
     return 0;
 }
-
